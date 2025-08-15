@@ -1,0 +1,563 @@
+/* =======================================
+   样式重置与基本设置
+   ======================================= */
+
+   html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+/* =======================================
+   CSS 变量定义
+   ======================================= */
+
+:root {
+    /* 图片相关变量 */
+    --preface-width: 400px;
+    --preface-height: auto;
+    --preface-top: 150px;
+    
+    /* ch1图片相关变量 */
+    --ch1-width: 710px;
+    --ch1-height: auto;
+    --ch1-top: -170px;
+
+   /* ch2图片相关变量 */
+    --ch2-width: 630px;
+    --ch2-height: auto;
+    --ch2-top: -80px;
+    
+    /* 文本相关变量 */
+    --text-top: -650px;
+    --chapter-margin: 20px;
+    --example-width: 300px;
+
+   /* 图表相关变量 */
+    --chart1-max-width: 700px;
+    --chart1-margin-top: 20px;
+    --chart2-max-width: 700px;
+    --chart3-max-width: 700px;
+
+ /* 内容宽度变量 */
+    --title1-content-width: 832px;
+    --title2-content-width: 832px;
+    --title3-content-width: 832px;
+    --title4-content-width: 832px;
+    --title5-content-width: 832px;
+    --title6-content-width: 832px;
+    --title5-margin-top: 250px;  /* 增加顶部间距 */
+
+    --box-shadow-color: rgba(0, 0, 0, 0.1);
+    --border-radius: 10px;
+    --container-padding: 10px;
+}
+
+
+
+/* =======================================
+   布局与容器样式
+   ======================================= */
+
+.main-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 图片容器样式 */
+.preface-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* =======================================
+   图片样式
+   ======================================= */
+
+.chapter-image {
+    display: block;
+  margin: 200px auto 0px;
+    width: auto;
+    height: 75px;
+ 
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+ 
+.text-content {
+    max-width: 850px;        /* 限定宽度*/
+    margin: 50px auto 0px;    /* 顶部间距 100px，水平居中（auto） */
+    padding: 0 50px;         /* 给左右留点白边 */
+    font-size: 19px;
+    font-family: "Songti-SC", serif;
+    line-height: 1.5;
+    text-align: left;
+    text-indent: 2em;
+    color: #000;
+  }
+
+/* #chapter1 {
+    display: block;
+    margin: 200px auto 0px;
+    width: var(--ch1-width);
+    height: var(--ch1-height);
+    top: var(--ch1-top);
+    /* left: 50%;
+    transform: translateX(-50%);
+    z-index: 4; */
+/* } */ 
+
+#chapter2 {
+    position: absolute;
+    width: var(--ch2-width);
+    height: var(--ch2-height);
+    top: var(--ch2-top);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+/* =======================================
+   文本样式
+   ======================================= */
+
+
+
+/* =======================================
+   章节样式
+   ======================================= */
+
+.chapter1 {
+    width: 100%;
+    height: 50%;
+    margin-top: var(--chapter-margin);
+    text-align: center;
+    position: relative;
+}
+
+.ch1-image {
+    position: relative;
+    margin-bottom: var(--chapter-margin);
+}
+
+.chapter2{
+    width: 100%;
+    margin-top: var(--chapter-margin);
+    text-align: center;
+    position: relative;
+}
+
+.ch2-image {
+    position: relative;
+    margin-bottom: var(--chapter-margin);
+}
+
+.chapter3 {
+    width: 100%;
+    padding: var(--container-padding);
+    margin-top: -100px;
+    text-align: center; 
+    position: relative;
+}
+
+/* 第三章标题图片容器 */
+.ch3-image {
+    width: 100%;
+    margin-bottom: 50px;  /* 增加底部边距 */
+    text-align: center;
+}
+
+.ch3-image img {
+    max-width: 120%;
+    height: auto;
+    border-radius: var(--border-radius);
+}
+
+
+/* 图表区域 */
+
+/* =======================================
+   标题内容样式
+   ======================================= */
+
+.title1-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    margin-top: 250px;
+    max-width: var(--title1-content-width);
+    padding: 0px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    text-indent: 2em;
+}
+
+.title2-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title2-content-width);
+    padding: 10px;
+    margin: 30px auto;
+    text-align: left;
+    text-indent: 2em;
+}
+
+.title3-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title3-content-width);
+    padding: 10px;
+    margin: 30px auto;
+    text-align: left;
+    text-indent: 2em;
+}
+
+.title4-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title4-content-width);
+    padding: 10px;
+    margin: 30px auto;
+    text-align: left;
+    text-indent: 2em;
+}
+
+.title5-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title5-content-width);
+    padding: 50px;  
+    margin: var(--title5-margin-top) auto 100px;  /* 修改顶部间距 */
+    text-align: left;
+    text-indent: 2em;
+}
+
+.title6-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title6-content-width);
+    padding: 10px;
+    margin: -150px auto 0;
+    text-align: left;
+    margin-top: -200px;
+    text-indent: 2em;
+}
+
+/* title7 相关样式 */
+.title7-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    text-align: left;
+    line-height: 1.5;
+    padding: 20px 20px;
+    max-width: 832px;
+    margin: 50px auto 40px;  /* 减少顶部边距 */
+    color: #000000;
+    text-indent: 2em;
+}
+
+.title7-content p {
+    margin: 0;
+}
+
+/* title8 相关样式 */
+.title8-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    text-align: left;
+    line-height: 1.5;
+    padding: 20px 20px;
+    max-width: 832px;
+    margin: 50px auto 0;  /* 减少顶部边距 */
+    color: #000000;
+    text-indent: 2em;
+}
+
+.title8-content p {
+    margin: 0;
+}
+
+/* title9 相关样式 */
+.title9-content {
+    font-size: 19px;
+    font-family: Songti-SC;
+    text-align: left;
+    line-height: 1.5;
+    padding: 20px 20px;
+    max-width: 832px;
+    margin: 50px auto 0;  /* 减少顶部边距 */
+    color: #000000;
+    text-indent: 2em;
+}
+
+.title9-content p {
+    margin: 0 auto 50px;
+}
+
+/* =======================================
+   示例图片样式
+   ======================================= */
+
+.example-image {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#example {
+    width: var(--example-width);
+    height: auto;
+    margin: 0 auto;
+}
+
+/* =======================================
+   图表样式
+   ======================================= */
+
+/* 图表1样式 */
+.chart1-container {
+    width: 100%;
+    margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart1-container p {
+    font-size: 19px;
+    font-family: Songti SC;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#chart1 {
+    width: 100%;
+    max-width: var(--chart1-max-width);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* 图表2样式 */
+.chart2 {
+    width: 100%;
+    margin-top: var(--chart1-margin-top);
+    text-align: center;
+}
+
+.chart2-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart2-container p {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 50px;
+    margin-top: -100px;
+    text-align: center;
+}
+
+
+/* 图表3样式 */
+.chart3 {
+    width: 100%;
+    margin-top: var(--chart1-margin-top);
+    text-align: center;
+}
+
+.chart3-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart3-container p {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#chart3 {
+    width: 100%;
+    max-width: var(--chart3-max-width);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+#my_dataviz {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    margin-top: 100px;
+}
+
+#graph {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    margin-top: 200px;
+}
+
+.timeline {
+    position: relative;
+    width: 100vw;
+    height: 600px;
+    margin-top: 0px; /* 添加负边距使其向上移动 */
+}
+
+
+/*定义字体*/
+@font-face {
+    font-family: 'Songti-SC';
+    src: url('../font/思源宋体SC-Regular.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/*定义字体*/
+@font-face {
+    font-family: 'S12';
+    src: url('../font/DFPGB_S12.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'S7';
+    src: url('../font/DFPSongW7-GB.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+
+/* singer容器基础样式 */
+.singer1, .singer2, .singer3, .singer4 {
+    position: absolute;
+    width: auto;
+    height: auto;
+}
+
+/* 装饰元素基础样式 */
+.decoration1, .decoration2, .decoration3, .decoration4 {
+    position: absolute;
+    width: 100px;
+    height: auto;
+    opacity: 1;
+}
+
+/* 内容块基础样式 */
+.singer-content1, .singer-content2, .singer-content3, .singer-content4 {
+    position: absolute;
+    font-size: 18px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    text-align: left;
+    margin-top: 40px;  /* 与decoration的间距 */
+    width: 420px;
+    text-indent: 2em;
+    margin: 70px 0 ;
+}
+.ending {
+    font-size: 19px;
+    font-family: Songti-SC;
+    line-height: 1.5;
+    color: #000000;
+    max-width: var(--title1-content-width);
+    position: relative;
+    top: -200px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    text-indent: 2em;
+   
+}
+
+/* 垂直位置控制 */
+.decoration1 { top: 40px;   left: -140px}
+.singer-content1 { top: 120px;left: -140px  /* 与装饰对齐 */ }  /* decoration1下方30px */
+
+.decoration2 { top: 200px; }
+.singer-content2 { top: 260px; }
+
+.decoration3 { top: 290px; left:-100px}
+.singer-content3 { top: 350px;left:-100px }
+
+.decoration4 { top:400px;left:50px }
+.singer-content4 { top: 460px;left:50px }
+
+/* 个性化位置控制 */
+.singer1 {
+    left: 980px;
+    top: 1200px;
+}
+
+.singer2 {
+    left: 100px;
+    top: 1500px;
+}
+
+.singer3 {
+    left:980px;
+    top: 1950px;
+}
+
+.singer4 {
+    left: 100px;
+    top: 2350px;
+}
+
+/* 段落样式 */
+.singer-content1 p,
+.singer-content2 p,
+.singer-content3 p,
+.singer-content4 p {
+    margin: 5px 0;
+}
+
+
+
+#timeline
+{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    margin-bottom: 200px; 
+}

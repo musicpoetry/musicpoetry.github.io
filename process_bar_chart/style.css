@@ -1,0 +1,68 @@
+/* 修改后的tooltip样式 */
+.tooltip {
+  /* 保持原有基础样式 */
+  font-size: 13px; /* 略微缩小字体 */
+  line-height: 1.35; /* 更紧凑的行高 */
+  padding: 8px 10px; /* 调整内边距 */
+  border-radius: 3px; /* 圆角边框 */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+  overflow-x: hidden;
+  font-family: "Songti-SC";
+}
+
+/* 优化内容间距 */
+.tooltip .lyric {
+  margin: 0 0 2px; /* 下边距缩小 */
+  color: #636364;
+  font-size: 13px; /* 放大歌词字体 */
+  font-weight: 800;
+}
+
+.tooltip .source {
+  margin: 0 0 3px; /* 调整间距 */
+  font-size: 12px; /* 缩小出处字体 */
+  color: #888;
+  font-style: normal; /* 取消斜体 */
+  letter-spacing: 0.3px;
+}
+
+.tooltip .content {
+  margin: 3px 0 5px;
+  color: #666;
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 优化分隔线 */
+.tooltip .divider {
+  height: 1px;
+  background: #eee;
+  margin: 6px -10px; /* 负边距扩大分隔线 */
+}
+
+/* 移除原有hr样式 */
+
+/* 添加以下CSS规则 */
+.highlight {
+  color: #FF6F61;  /* 珊瑚色字体 */
+  font-weight: bold; /* 加粗字体 */
+  padding: 2px 4px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@font-face {
+  font-family: 'S12';
+  src: url('../font/DFPGB_S12.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'S7';
+  src: url('../font/DFPSongW7-GB.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}

@@ -1,0 +1,120 @@
+/* styles.css */
+/* 定义 CSS 变量，方便自由调整图片大小和位置 */
+:root {
+    --disk1-width: 970px;
+    --disk1-height: auto;
+    --disk1-top: -500px;    /* -300px -> -400px */
+    --disk1-left: -925px;   /* -460px -> -560px */
+
+    --rec-width: 340px;
+    --rec-height: auto;
+    --rec-top: -440px;      /* -270px -> -370px */
+    --rec-left: -750px;     /* -300px -> -400px */
+
+    --word-width: 830px;
+    --word-height: auto;
+    --word-top: -360px;     /* -220px -> -320px */
+    --word-left: 200px;     /* 580px -> 480px */
+    --word-translateX: -50%;
+
+    --move-width: 470px;
+    --move-height: auto;
+    --move-top: -250px;     /* -120px -> -220px */
+    --move-left: 500px;     /* 900px -> 800px */
+    --move-translateX: -50%;
+
+    --explore-width: 625px;
+    --explore-height: auto;
+    --explore-top: 240px;    /* 380px -> 280px */
+    --explore-left: 0px;   /* 780px -> 680px */
+}
+
+
+/* 主容器样式 */
+.main-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* 防止内容溢出 */
+}
+
+
+/* disk包装器样式 */
+.disk-wrapper {
+    position: absolute;
+    width: var(--disk1-width);
+    height: var(--disk1-width); /* 使用相同的宽度确保正方形容器 */
+    top: var(--disk1-top);
+    left: var(--disk1-left);
+    overflow: hidden; /* 防止旋转时溢出 */
+}
+
+/* disk1.png 的样式 */
+#disk1 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    z-index: 1;
+}
+
+/* rec.png 的样式 */
+#rec {
+    position: absolute;
+    width: var(--rec-width);
+    height: var(--rec-height);
+    top: var(--rec-top);
+    left: var(--rec-left);
+    z-index: 2;
+}
+
+/* word.png 的样式 */
+#word {
+    position: absolute;
+    width: var(--word-width);
+    height: var(--word-height);
+    top: var(--word-top);
+    left: var(--word-left);
+    transform: translateX(var(--word-translateX));
+    z-index: 2;
+}
+
+/* move.png 的样式 */
+#move {
+    position: absolute;
+    width: var(--move-width);
+    height: var(--move-height);
+    top: var(--move-top);
+    left: var(--move-left);
+    transform: translateX(var(--move-translateX));
+    z-index: 4;
+    transform-origin: right top; /* 设置旋转轴心点为右上角 */
+    transition: transform 0.5s ease; /* 添加过渡效果 */
+}
+
+/* explore.png 的样式 */
+#explore {
+    position: absolute;
+    width: var(--explore-width);
+    height: var(--explore-height);
+    top: var(--explore-top);
+    left: var(--explore-left);
+    transform: translateX(var(--explore-translateX));
+    z-index: 3;
+}
+
+/* 添加页面背景色 */
+body {
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+/* 主容器样式 */
+.main-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* 防止内容溢出 */
+    background-color: #f0f0f0; /* 确保主容器也使用相同背景色 */
+}

@@ -1,0 +1,173 @@
+@font-face {
+    font-family: 'S12';
+    src: url('S12.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'S7';
+    src: url('S7.ttf') format('truetype');
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #E5E5E5;
+}
+
+.tooltip-song {
+    font-size: 18px;
+    color: black;
+    font-family: "S12", serif;  /* 宋体 */
+  }
+  
+  .tooltip-singer {
+    font-size: 16px;
+    font-weight: normal;
+    font-family: "S12", serif;
+    color: #333;
+  }
+  
+  .tooltip-quote {
+    font-size: 10px;
+    color: orange;
+    font-family:"Songti-SC";
+  }
+#chartContainer {
+    max-width: 1600px;
+    height: 900px;
+    margin: 0 auto;
+    margin-right: 50px;
+    padding: 15px;
+    display: flex; /* 添加flex布局 */
+    flex-direction: column; /* 垂直排列子元素 */
+    align-items: center; /* 子元素水平居中 */
+}
+
+.category {
+    display: flex;
+    margin: 8px 0;
+    justify-content: center; /* 修改为居中对齐 */
+    font-family: 'S12';
+    width: 100%; /* 确保宽度充满容器 */
+    max-width: 1200px; /* 限制最大宽度，保持整体布局美观 */
+}
+
+
+.label {
+    width: 100px;
+    padding: 10px 20px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    font-size: 19px;
+    color: #333;
+    font-weight: normal;
+    text-align: right;
+}
+
+.circles-wrapper {
+    flex: 1;
+    min-width: calc(50 * (12px + 6px));
+    overflow-x: auto;
+    padding: 8px 0;
+}
+
+.circle-row {
+   display: flex;
+   gap: 6px;
+   margin-bottom: 0; 
+   width: max-content;
+   position: relative;
+   padding: 0px; 
+   min-height: 20px; /* 确保最小高度 */
+   align-items: center; /* 垂直居中 */
+}
+
+.circle-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1px;
+    border-top: 1px dashed #7C7C7C;
+    z-index: -1;
+}
+
+
+
+.circle {
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid #000; /* 边框改细 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.circle:hover {
+    transform: scale(1.8);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+
+.legend {
+    display: flex;
+    flex-direction: column; /* 竖直排列 */
+    align-items: center; /* 修改为居中对齐 */
+    margin-bottom: 20px;
+    margin-left: 0; /* 移除原有的左边距 */
+    transform: none; /* 移除原有的变换 */
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: 'S7';
+}
+
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 0.5px solid #000; /* 边框改细 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 添加过渡动画 */
+    position: relative;
+    cursor: pointer; /* 添加指针样式 */
+    transform-origin: center; /* 确保从中心缩放 */
+}
+
+.legend-color:hover {
+    transform: scale(1.8); /* 与数据点相同的缩放比例 */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3); /* 相同阴影效果 */
+    z-index: 3; /* 高于数据点的z-index */
+}
+
+
+/* 新增过渡效果 */
+.circle {
+    transition: 
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* 新增变灰效果 */
+.circle.dimmed:not(:hover) {
+    opacity: 0.3;
+    filter: grayscale(80%);
+}
+
+/* 保持悬停元素的层级 */
+.circle:hover {
+    z-index: 2;
+    transform: scale(1.8);
+    filter: none !important;
+    opacity: 1 !important;
+}
